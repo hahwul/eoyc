@@ -1,7 +1,7 @@
 require "yaml"
 
 # Verifies that the version string is identical across every file that
-# embeds it. Run via `just version-check` (or `crystal run
+# embeds it. Run via `ruto version-check` (or `crystal run
 # scripts/version_check.cr`) before tagging a release.
 
 # Extract version from shard.yml
