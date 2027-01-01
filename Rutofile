@@ -1,59 +1,53 @@
-# Aliases
-alias b := build
-alias ds := docs-serve
-alias db := docs-build
-alias vc := version-check
-alias vu := version-update
-
-# List available tasks.
-default:
-    @just --list
-
+# @group build
+# @alias b
 # Build the eoyc binary.
-[group('build')]
-build:
+build [shards]:
     shards install
     shards build
 
+# @group build
 # Clean build artifacts and dependencies.
-[group('build')]
 clean:
     rm -rf bin/
     rm -rf lib/
 
+# @group development
 # Auto-format code and fix lint issues.
-[group('development')]
-fix:
+fix [crystal]:
     crystal tool format
     crystal run lib/ameba/src/cli.cr -- --fix
 
+# @group development
 # Check code format and lint without changes.
-[group('development')]
-check:
+check [crystal]:
     crystal tool format --check
     crystal run lib/ameba/src/cli.cr
 
+# @group development
 # Run all tests.
-[group('development')]
-test:
+test [crystal]:
     crystal spec
 
+# @group development
+# @alias vc
 # Check version consistency across all files.
-[group('development')]
-version-check:
+version-check [crystal]:
     crystal run scripts/version_check.cr
 
+# @group development
+# @alias vu
 # Update version across all files.
-[group('development')]
-version-update:
+version-update [crystal]:
     crystal run scripts/version_update.cr
 
+# @group documents
+# @alias ds
 # Serve the docs site locally (requires hwaro: https://github.com/hahwul/hwaro).
-[group('documents')]
-docs-serve:
-    @cd docs && hwaro serve
+docs-serve [hwaro]:
+    cd docs && hwaro serve
 
+# @group documents
+# @alias db
 # Build the docs site (requires hwaro: https://github.com/hahwul/hwaro).
-[group('documents')]
-docs-build:
-    @cd docs && hwaro build
+docs-build [hwaro]:
+    cd docs && hwaro build

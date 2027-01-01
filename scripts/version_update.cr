@@ -1,7 +1,7 @@
 require "yaml"
 
 # Bumps the version string in every file that embeds it, keeping them in
-# sync. Run via `just version-update` (or `crystal run
+# sync. Run via `ruto version-update` (or `crystal run
 # scripts/version_update.cr`) and enter the new version when prompted.
 
 # Version file locations

@@ -462,7 +462,7 @@ module EncoderUtils
 
     return output.join if non_basic.empty?
 
-    all_codepoints = str.each_char.map(&.ord).to_a
+    all_codepoints = str.codepoints
 
     while h < str.each_char.to_a.size
       m = all_codepoints.select { |codepoint| codepoint >= n }.min
